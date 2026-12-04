@@ -1,30 +1,15 @@
+#!/usr/bin/env python3
 """The Router's Alibi — one funny line from a WiFi router.
 
-The program writes a single line to /output/entry.txt: the excuse a WiFi
-router gives for dropping the connection at the worst possible moment.
-Deterministic, stdlib only, no network, no input files.
+The router drops the connection the second a login code arrives, and
+frames it as deliberate gatekeeping. Writes the line to /output/entry.txt.
 """
 
 import os
 
-# The line: the router's alibi, in its own voice. First person, one concrete
-# worst moment (mid-vows), a flimsy excuse (commitment-phobia), and a closing
-# swerve (ghosting as its job). 140 characters max per the gate.
-LINE = (
-    "I cut out the second you said 'I do' \u2014 I can't do that kind of "
-    "commitment. I'm a router; ghosting is literally my job."
-)
+LINE = "I died the second your code arrived — if logging in were easy, what would I be for? I'm a router; I'm the final boss of your own account."
 
-
-def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
-    # The grader reads /output as another user: the file must be world-readable.
-    os.chmod(path, 0o644)
-
-
-if __name__ == "__main__":
-    main()
+os.makedirs("/output", exist_ok=True)
+with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    f.write(LINE + "\n")
+os.chmod("/output/entry.txt", 0o644)
